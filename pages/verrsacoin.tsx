@@ -32,6 +32,8 @@ export default function VerrsaCoin() {
   const router = useRouter();
   const { theme } = useTheme();
 
+  const OpenVerrsaApp = "https://verrsa.org/get-verrsa-app";
+
   const renderRow = ({ Icon, title, text }) => (
     <div
       key={title}
@@ -67,8 +69,9 @@ export default function VerrsaCoin() {
             VerrsaCoin is Verrsa's creator reward system, built to reward you for
             the value you bring to the community.
           </div>
-          <div style={styles.badge}>
-            <span style={styles.badgeText}>COMING SOON</span>
+          <div style={styles.badge}
+          onClick={OpenVerrsaApp}>
+            <span style={styles.badgeText}>Open the App to start earning VerrsaCoin</span>
           </div>
         </div>
 

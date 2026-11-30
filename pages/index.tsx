@@ -645,18 +645,23 @@ export default function LandingPage() {
           </p>
           <p style={styles.sectionText}>
             Verrsa brings together writing, podcasts, video, live streaming, and
-            communities in one platform, with AI-powered creator tools and a
-            native utility token planned to further enhance content creation,
-            rewards, subscriptions, and in-app transactions.
+            communities in one platform.
           </p>
           <p style={styles.sectionText}>
-            Create and publish articles, podcasts, videos and posts, connect
-            with communities, go live, grow your audience and monetize your
-            creativity.
+            At Verrsa, we empower emerging creators, micro-influencers, corps
+            members, university and senior secondary school students, small and
+            micro businesses, entrepreneurs, Gen Zs and young adults with the
+            tools and opportunities to understand how to grow their audiences
+            and monetize their creativity.
           </p>
           <p style={styles.sectionText}>
-            Verrsa helps creators understand how to build audiences and earn
-            from creating.
+            Featuring AI-powered tools to simplify content creation, inspire
+            creativity, and help creators bring their ideas to life.
+          </p>
+          <p style={styles.sectionText}>
+            VerrsaCoin - The reward coin for Verrsa creators and communities.
+            Earn it by posting and engaging, withdraw or spend it to support the
+            creators you love.
           </p>
           <p style={styles.sectionText}>
             Verrsa is where you can document your journey, discover useful
