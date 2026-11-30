@@ -10,6 +10,7 @@ import {
   IoEyeOutline,
   IoEyeOffOutline,
   IoLogoGoogle,
+  IoCheckmarkCircleOutline,
 } from "react-icons/io5";
 import { supabase } from '../../components/supabase.js';
 import HCaptcha from "@hcaptcha/react-hcaptcha";
@@ -399,7 +400,7 @@ export default function Auth() {
   // ─── Render ─────────────────────────────────────────────────────────────────
 
   return (
-    <div style={styles.container}>
+    <div className="auth-root" style={styles.container}>
       <style>{`
         input::placeholder {
           color: #94A3B8;
@@ -415,291 +416,351 @@ export default function Auth() {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
+        html, body { background-color: #FFFFFF !important; overscroll-behavior: none; }
+        .auth-side-panel { display: none; }
+        .auth-form-panel { display: flex; justify-content: center; align-items: center; flex: 1; width: 100%; }
+        @media (min-width: 900px) {
+          .auth-root { height: 100vh; overflow: hidden; }
+          .auth-side-panel { display: block; }
+          .auth-form-panel { width: 55%; height: 100vh; overflow: hidden; }
+        }
+        @media (min-width: 900px) and (max-height: 900px) { .auth-form-content { zoom: 0.98; } }
+        @media (min-width: 900px) and (max-height: 800px) { .auth-form-content { zoom: 0.88; } }
+        @media (min-width: 900px) and (max-height: 700px) { .auth-form-content { zoom: 0.75; } }
       `}</style>
-      
-      <div style={styles.scrollContent}>
-        <div style={styles.logoContainer}>
+
+      {/* Left side: image with overlay text */}
+      <div className="auth-side-panel" style={styles.sidePanel}>
+        <div style={styles.sideImageWrap}>
           <img
-            src="/verrsa-logo.png"
-            alt="Verrsa Logo"
-            style={styles.logo}
+            src="/auth-side.png"
+            alt="Creator working on Verrsa"
+            style={styles.sideImage}
             onError={(e) => {
               e.target.style.display = "none";
             }}
           />
-          <h1 style={styles.tagline}>
-            {isLogin ? "Welcome back Champ!!!" : "Create your Account and Join Us!"}
-          </h1>
-          <p style={styles.taglineSubtitle}>
-            {isLogin
-              ? "Glad to have you back, How are you today?"
-              : "Hi champ, let's get you signed up"}
-          </p>
-        </div>
-
-        <div style={styles.formContainer}>
-          {/* Social Buttons */}
-          <div style={styles.socialButtonsContainer}>
-            <button
-              style={styles.googleButton}
-              onClick={handleGoogleSignIn}
-              disabled={loading}
-            >
-              <IoLogoGoogle size={20} color="#DB4437" />
-              <span style={styles.googleButtonText}>
-                {isLogin ? "Sign in with Google" : "Sign up with Google"}
-              </span>
-            </button>
-          </div>
-
-          <div style={styles.dividerContainer}>
-            <div style={styles.dividerLine} />
-            <span style={styles.dividerText}>OR</span>
-            <div style={styles.dividerLine} />
-          </div>
-
-          {/* Sign Up Extra Fields */}
-          {!isLogin && (
-            <>
-              <div style={styles.inputContainer}>
-                <IoPersonOutline size={20} color="#666" />
-                <input
-                  style={styles.input}
-                  type="text"
-                  placeholder="Full Name"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  autoCapitalize="words"
-                />
+          {/*<div style={styles.sideOverlay}>
+            {[
+              "Upload, create, and post articles.",
+              "Connect, create and earn real money.",
+              "Upload, host and create a podcast.",
+              "Free membership features.",
+            ].map((text) => (
+              <div key={text} style={styles.sideItem}>
+                <span style={styles.sideCheck}>
+                  <IoCheckmarkCircleOutline size={22} color="#38BDF8" />
+                </span>
+                <span style={styles.sideItemText}>{text}</span>
               </div>
-
-              <div style={styles.inputContainer}>
-                <IoAtOutline size={20} color="#666" />
-                <input
-                  style={styles.input}
-                  type="text"
-                  placeholder="Username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value.toLowerCase())}
-                  autoCapitalize="none"
-                />
-              </div>
-
-              <div style={styles.inputContainer}>
-                <IoAtOutline size={20} color="#666" />
-                <input
-                  style={styles.input}
-                  type="text"
-                  placeholder="Referral code (optional)"
-                  value={referralCode}
-                  onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                />
-              </div>
-            </>
-          )}
-
-          {/* Email */}
-          <div style={styles.inputContainer}>
-            <IoMailOutline size={20} color="#666" />
-            <input
-              style={styles.input}
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoCapitalize="none"
-            />
-          </div>
-
-          {/* Password */}
-          <div style={styles.inputContainer}>
-            <IoLockClosedOutline size={20} color="#666" />
-            <input
-              style={styles.input}
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            <button
-              onClick={() => setShowPassword(!showPassword)}
-              style={styles.eyeIcon}
-              type="button"
-            >
-              {showPassword ? (
-                <IoEyeOutline size={20} color="#666" />
-              ) : (
-                <IoEyeOffOutline size={20} color="#666" />
-              )}
-            </button>
-          </div>
-
-          {/* Password Strength Meter */}
-          {!isLogin && password.length > 0 && (
-            <div style={styles.strengthMeterContainer}>
-              <PasswordStrengthMeter
-                password={password}
-                onStrengthChange={setPasswordStrength}
-              />
-            </div>
-          )}
-
-          {/* hCaptcha - shown on sign in and sign up */}
-          <div style={{ marginBottom: '16px', display: 'flex', justifyContent: 'center' }}>
-            <HCaptcha
-              key={isLogin ? 'login' : 'signup'}
-              ref={captchaRef}
-              sitekey="20000ae4-a4f8-44ec-bf0c-5726118ad0e8"
-              onVerify={(token) => setCaptchaToken(token)}
-              onExpire={() => setCaptchaToken(null)}
-              theme="light"
-            />
-          </div>
-
-          {/* Forgot Password */}
-          {isLogin && (
-            <div style={styles.forgotPassword}>
-              <a
-                href="#"
-                style={styles.forgotPasswordText}
-                onClick={(e) => {
-                  e.preventDefault();
-                  router.push('/resetpassword', { state: { email: email.trim() } });
-                }}
-              >
-                Forgot Password?
-              </a>
-            </div>
-          )}
-
-          {/* Submit Button */}
-          <button
-            style={{
-              ...styles.button,
-              ...(loading ? styles.buttonDisabled : {}),
-            }}
-            onClick={isLogin ? signIn : signUp}
-            disabled={loading}
-          >
-            {loading ? (
-              <div style={styles.spinner} />
-            ) : (
-              <span style={styles.buttonText}>
-                {isLogin ? "Sign In" : "Sign Up"}
-              </span>
-            )}
-          </button>
-
-          {/* Switch Mode */}
-          <div style={styles.switchMode} onClick={() => { setCaptchaToken(null); setIsLogin(!isLogin); }}>
-            <span style={styles.switchModeText}>
-              {isLogin ? (
-                <>
-                  Don't have an account?{" "}
-                  <span style={styles.switchModeHighlight}>Sign Up</span>
-                </>
-              ) : (
-                <>
-                  Already have an account?{" "}
-                  <span style={styles.switchModeHighlight}>Sign In</span>
-                </>
-              )}
-            </span>
-          </div>
-
-          {/* Terms */}
-          <div style={styles.termsContainer}>
-            <p style={styles.termsText}>
-              By continuing, you agree to our{" "}
-              <a
-                href="#"
-                style={styles.termsLink}
-                onClick={(e) => {
-                  e.preventDefault();
-                  router.push('/terms');
-                }}
-              >
-                Terms
-              </a>
-              ,{" "}
-              <a
-                href="#"
-                style={styles.termsLink}
-                onClick={(e) => {
-                  e.preventDefault();
-                  router.push('/privacy');
-                }}
-              >
-                Privacy Policy
-              </a>{" "}
-              and{" "}
-              <a
-                href="#"
-                style={styles.termsLink}
-                onClick={(e) => {
-                  e.preventDefault();
-                  router.push('/community-guidelines');
-                }}
-              >
-                Community Guidelines
-              </a>
-            </p>
-          </div>
+            ))}
+          </div> */}
         </div>
       </div>
 
-      {/* 2FA Modal */}
-      {show2FAModal && (
-        <div style={styles.modalOverlay}>
-          <div style={styles.modalContainer}>
-            <h2 style={styles.modalTitle}>Two-Factor Authentication</h2>
-            <p style={styles.modalDescription}>
-              Enter the 6-digit code from your authenticator app
-            </p>
-
-            <input
-              style={styles.codeInput}
-              type="text"
-              value={twoFACode}
-              onChange={(e) => {
-                const val = e.target.value.replace(/\D/g, '');
-                setTwoFACode(val);
+      <div className="auth-form-panel">
+        <div className="auth-form-content" style={styles.scrollContent}>
+          <div style={styles.logoContainer}>
+            <img
+              src="/verrsa-logo.png"
+              alt="Verrsa Logo"
+              style={styles.logo}
+              onError={(e) => {
+                e.target.style.display = "none";
               }}
-              placeholder="000000"
-              maxLength={6}
-              autoFocus
             />
+            <h1 style={styles.tagline}>
+              {isLogin
+                ? "Welcome back Champ!!!"
+                : "Create your Account and Join Us!"}
+            </h1>
+            <p style={styles.taglineSubtitle}>
+              {isLogin
+                ? "Glad to have you back, How are you today?"
+                : "Hi champ, let's get you signed up"}
+            </p>
+          </div>
 
+          <div style={styles.formContainer}>
+            {/* Social Buttons */}
+            <div style={styles.socialButtonsContainer}>
+              <button
+                style={styles.googleButton}
+                onClick={handleGoogleSignIn}
+                disabled={loading}
+              >
+                <IoLogoGoogle size={20} color="#DB4437" />
+                <span style={styles.googleButtonText}>
+                  {isLogin ? "Sign in with Google" : "Sign up with Google"}
+                </span>
+              </button>
+            </div>
+
+            <div style={styles.dividerContainer}>
+              <div style={styles.dividerLine} />
+              <span style={styles.dividerText}>OR</span>
+              <div style={styles.dividerLine} />
+            </div>
+
+            {/* Sign Up Extra Fields */}
+            {!isLogin && (
+              <>
+                <div style={styles.inputContainer}>
+                  <IoPersonOutline size={20} color="#666" />
+                  <input
+                    style={styles.input}
+                    type="text"
+                    placeholder="Full Name"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    autoCapitalize="words"
+                  />
+                </div>
+
+                <div style={styles.inputContainer}>
+                  <IoAtOutline size={20} color="#666" />
+                  <input
+                    style={styles.input}
+                    type="text"
+                    placeholder="Username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value.toLowerCase())}
+                    autoCapitalize="none"
+                  />
+                </div>
+
+                <div style={styles.inputContainer}>
+                  <IoAtOutline size={20} color="#666" />
+                  <input
+                    style={styles.input}
+                    type="text"
+                    placeholder="Referral code (optional)"
+                    value={referralCode}
+                    onChange={(e) =>
+                      setReferralCode(e.target.value.toUpperCase())
+                    }
+                  />
+                </div>
+              </>
+            )}
+
+            {/* Email */}
+            <div style={styles.inputContainer}>
+              <IoMailOutline size={20} color="#666" />
+              <input
+                style={styles.input}
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoCapitalize="none"
+              />
+            </div>
+
+            {/* Password */}
+            <div style={styles.inputContainer}>
+              <IoLockClosedOutline size={20} color="#666" />
+              <input
+                style={styles.input}
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button
+                onClick={() => setShowPassword(!showPassword)}
+                style={styles.eyeIcon}
+                type="button"
+              >
+                {showPassword ? (
+                  <IoEyeOutline size={20} color="#666" />
+                ) : (
+                  <IoEyeOffOutline size={20} color="#666" />
+                )}
+              </button>
+            </div>
+
+            {/* Password Strength Meter */}
+            {!isLogin && password.length > 0 && (
+              <div style={styles.strengthMeterContainer}>
+                <PasswordStrengthMeter
+                  password={password}
+                  onStrengthChange={setPasswordStrength}
+                />
+              </div>
+            )}
+
+            {/* hCaptcha - shown on sign in and sign up */}
+            <div
+              style={{
+                marginBottom: "16px",
+                display: "flex",
+                justifyContent: "center",
+              }}
+            >
+              <HCaptcha
+                key={isLogin ? "login" : "signup"}
+                ref={captchaRef}
+                sitekey="20000ae4-a4f8-44ec-bf0c-5726118ad0e8"
+                onVerify={(token) => setCaptchaToken(token)}
+                onExpire={() => setCaptchaToken(null)}
+                theme="light"
+              />
+            </div>
+
+            {/* Forgot Password */}
+            {isLogin && (
+              <div style={styles.forgotPassword}>
+                <a
+                  href="#"
+                  style={styles.forgotPasswordText}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    router.push("/resetpassword", {
+                      state: { email: email.trim() },
+                    });
+                  }}
+                >
+                  Forgot Password?
+                </a>
+              </div>
+            )}
+
+            {/* Submit Button */}
             <button
               style={{
-                ...styles.verifyButton,
-                ...(verifying2FA || twoFACode.length !== 6
-                  ? styles.verifyButtonDisabled
-                  : {}),
+                ...styles.button,
+                ...(loading ? styles.buttonDisabled : {}),
               }}
-              onClick={handleVerify2FA}
-              disabled={verifying2FA || twoFACode.length !== 6}
+              onClick={isLogin ? signIn : signUp}
+              disabled={loading}
             >
-              {verifying2FA ? (
+              {loading ? (
                 <div style={styles.spinner} />
               ) : (
-                <span style={styles.verifyButtonText}>Verify</span>
+                <span style={styles.buttonText}>
+                  {isLogin ? "Sign In" : "Sign Up"}
+                </span>
               )}
             </button>
 
-            <button
-              style={styles.cancelButton}
+            {/* Switch Mode */}
+            <div
+              style={styles.switchMode}
               onClick={() => {
-                setShow2FAModal(false);
-                setTwoFACode('');
-                setPendingUserId(null);
+                setCaptchaToken(null);
+                setIsLogin(!isLogin);
               }}
             >
-              <span style={styles.cancelButtonText}>Cancel</span>
-            </button>
+              <span style={styles.switchModeText}>
+                {isLogin ? (
+                  <>
+                    Don't have an account?{" "}
+                    <span style={styles.switchModeHighlight}>Sign Up</span>
+                  </>
+                ) : (
+                  <>
+                    Already have an account?{" "}
+                    <span style={styles.switchModeHighlight}>Sign In</span>
+                  </>
+                )}
+              </span>
+            </div>
+
+            {/* Terms */}
+            <div style={styles.termsContainer}>
+              <p style={styles.termsText}>
+                By continuing, you agree to our{" "}
+                <a
+                  href="#"
+                  style={styles.termsLink}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    router.push("/terms");
+                  }}
+                >
+                  Terms
+                </a>
+                ,{" "}
+                <a
+                  href="#"
+                  style={styles.termsLink}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    router.push("/privacy");
+                  }}
+                >
+                  Privacy Policy
+                </a>{" "}
+                and{" "}
+                <a
+                  href="#"
+                  style={styles.termsLink}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    router.push("/community-guidelines");
+                  }}
+                >
+                  Community Guidelines
+                </a>
+              </p>
+            </div>
           </div>
         </div>
-      )}
+
+        {/* 2FA Modal */}
+        {show2FAModal && (
+          <div style={styles.modalOverlay}>
+            <div style={styles.modalContainer}>
+              <h2 style={styles.modalTitle}>Two-Factor Authentication</h2>
+              <p style={styles.modalDescription}>
+                Enter the 6-digit code from your authenticator app
+              </p>
+
+              <input
+                style={styles.codeInput}
+                type="text"
+                value={twoFACode}
+                onChange={(e) => {
+                  const val = e.target.value.replace(/\D/g, "");
+                  setTwoFACode(val);
+                }}
+                placeholder="000000"
+                maxLength={6}
+                autoFocus
+              />
+
+              <button
+                style={{
+                  ...styles.verifyButton,
+                  ...(verifying2FA || twoFACode.length !== 6
+                    ? styles.verifyButtonDisabled
+                    : {}),
+                }}
+                onClick={handleVerify2FA}
+                disabled={verifying2FA || twoFACode.length !== 6}
+              >
+                {verifying2FA ? (
+                  <div style={styles.spinner} />
+                ) : (
+                  <span style={styles.verifyButtonText}>Verify</span>
+                )}
+              </button>
+
+              <button
+                style={styles.cancelButton}
+                onClick={() => {
+                  setShow2FAModal(false);
+                  setTwoFACode("");
+                  setPendingUserId(null);
+                }}
+              >
+                <span style={styles.cancelButtonText}>Cancel</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -709,24 +770,82 @@ const styles = {
     minHeight: "100vh",
     backgroundColor: "#FFFFFF",
     display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    flexDirection: "row",
+    alignItems: "stretch",
     fontFamily: "'Instrument Sans', sans-serif",
+  },
+  sidePanel: {
+    width: "45%",
+    minHeight: "100vh",
+    padding: 0,
+    boxSizing: "border-box",
+    marginLeft: 24,
+
+  },
+  sideImageWrap: {
+    position: "relative",
+    width: "100%",
+    height: "100vh",
+    borderRadius: 0,
+    overflow: "hidden",
+    // background: "linear-gradient(160deg, #0F172A 0%, #1E3A5F 100%)",
+  },
+  sideImage: {
+    position: "absolute",
+    inset: 0,
+    width: "100%",
+    height: "100%",
+    objectFit: "contain",
+    objectPosition: "center",
+  },
+  sideOverlay: {
+    position: "absolute",
+    left: "16px",
+    right: "16px",
+    bottom: "16px",
+    padding: "20px",
+    borderRadius: "24px",
+    backgroundColor: "rgba(55, 60, 70, 0.7)",
+    backdropFilter: "blur(6px)",
+    display: "flex",
+    flexDirection: "column",
+    gap: "16px",
+  },
+  sideItem: {
+    display: "flex",
+    alignItems: "center",
+    gap: "16px",
+  },
+  sideCheck: {
+    width: "36px",
+    height: "36px",
+    borderRadius: "50%",
+    backgroundColor: "#FFFFFF",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+  sideItemText: {
+    color: "#FFFFFF",
+    fontSize: "16px",
+    fontWeight: 600,
   },
   scrollContent: {
     width: "100%",
-    maxWidth: "450px",
-    padding: "40px 20px",
+    maxWidth: "720px",
+    padding: "12px 24px",
+    marginRight: 0,
   },
   logoContainer: {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    marginBottom: "48px",
+    marginBottom: "20px",
   },
   logo: {
-    width: "120px",
-    height: "120px",
+    width: "80px",
+    height: "80px",
     marginBottom: "16px",
     objectFit: "contain",
   },
