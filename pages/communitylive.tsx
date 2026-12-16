@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import React, { useState, useEffect, useRef } from "react";
 import { spacing, radius, fontSize } from '../lib/theme';
 import { supabase } from '../components/supabase';
-import { IoChevronBack, IoStar, IoVideocam } from 'react-icons/io5';
+import { IoChevronBack, IoShareSocialOutline, IoStar, IoVideocam } from 'react-icons/io5';
 import SharePostModal from '../components/SharePostModal.web';
 import { useLiveStream } from "../context/LiveStreamProvider";
 // Mobile-only: inAppPurchases stubbed for web
@@ -1161,7 +1161,7 @@ export default function CommunityLive() {
             onClick={() => setShowShareModal(true)}
           >
             <span style={{ color: "#fff" }}>invite Others to join</span>
-            <FaCheck />
+            <IoShareSocialOutline style={{ color: "#fff", width: 18, height: 18, marginLeft: spacing.sm }} />
           </button>
 
           {/* Comments */}
