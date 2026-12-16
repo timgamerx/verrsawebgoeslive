@@ -1039,7 +1039,7 @@ export default function CommunityLive() {
     <div style={styles.container}>
       {/* Live Camera Background */}
       {true ? (
-        <div style={{...(styles.camera || {}), backgroundColor: "#1a1a1a"}}>
+        <div style={{ ...(styles.camera || {}), backgroundColor: "#1a1a1a" }}>
           <div style={styles.webCameraPlaceholder}>
             <IoChevronBack />
             <span style={styles.webCameraText}>
@@ -1063,7 +1063,7 @@ export default function CommunityLive() {
             zOrderMediaOverlay={true}
           />
         ) : (
-          <div style={{...(styles.camera || {}), backgroundColor: "#1a1a1a"}}>
+          <div style={{ ...(styles.camera || {}), backgroundColor: "#1a1a1a" }}>
             <div style={styles.webCameraPlaceholder}>
               <IoVideocam />
               <span style={styles.webCameraText}>
@@ -1082,7 +1082,7 @@ export default function CommunityLive() {
           zOrderMediaOverlay={true}
         />
       ) : (
-        <div style={{...(styles.camera || {}), backgroundColor: "#1a1a1a"}}>
+        <div style={{ ...(styles.camera || {}), backgroundColor: "#1a1a1a" }}>
           <div style={styles.webCameraPlaceholder}>
             <IoVideocam />
             <span style={styles.webCameraText}>
@@ -1096,7 +1096,7 @@ export default function CommunityLive() {
             </span>
           </div>
         </div>
-    )}
+      )}
       {/* Top Bar */}
       <div style={styles.topBar}>
         {/* Back button */}
@@ -1126,7 +1126,10 @@ export default function CommunityLive() {
 
       {isOwner && (
         <button
-          style={{...(styles.endBtn || {}), ...(!isLiveActive ? styles.endBtnDisabled : {})}}
+          style={{
+            ...(styles.endBtn || {}),
+            ...(!isLiveActive ? styles.endBtnDisabled : {}),
+          }}
           onClick={handleEndLive}
           disabled={!isLiveActive}
         >
@@ -1136,27 +1139,21 @@ export default function CommunityLive() {
             {isLiveActive ? "End Live" : "Ended"}
           </span>
         </button>
-    )}
+      )}
       {/* Minimize button */}
       {isLiveActive && (
-        <button
-          style={styles.minimizeButton}
-          onClick={handleMinimize}
-        >
+        <button style={styles.minimizeButton} onClick={handleMinimize}>
           <AiOutlineCheck />
         </button>
-    )}
+      )}
       {/* Camera flip button - Only show for owner on native */}
       {isLiveActive && false && isOwner && (
-        <button
-          style={styles.flipButton}
-          onClick={toggleCameraFacing}
-        >
+        <button style={styles.flipButton} onClick={toggleCameraFacing}>
           <AiOutlineCheck />
         </button>
-    )}
+      )}
       {/* Show content only if live is active */}
-      {isLiveActive && (
+     
         <>
           {/* Invite Button */}
           <button
@@ -1186,7 +1183,7 @@ export default function CommunityLive() {
                   {item.content || item.text}
                 </span>
               </div>
-                  )}
+            )}
             style={styles.commentList}
           />
 
@@ -1198,21 +1195,34 @@ export default function CommunityLive() {
               style={styles.input}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter") { sendMessage(); } }}
-              
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  sendMessage();
+                }
+              }}
             />
           </div>
 
           {/* Likes */}
           <div style={styles.likes}>
             <div
-              style={{ flexDirection: "row", alignItems: "center", gap: spacing.base }}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: spacing.base,
+              }}
             >
               <div style={{ alignItems: "center" }}>
                 <button onClick={handleLike}>
                   <AiOutlineCheck />
                 </button>
-                <span style={{ color: "#fff", fontSize: fontSize.sm, marginTop: spacing.xs }}>
+                <span
+                  style={{
+                    color: "#fff",
+                    fontSize: fontSize.sm,
+                    marginTop: spacing.xs,
+                  }}
+                >
                   {likeCount} likes
                 </span>
               </div>
@@ -1221,21 +1231,24 @@ export default function CommunityLive() {
                 <button onClick={() => setShowGiftsModal(true)}>
                   <IoChevronBack />
                 </button>
-                <span style={{ color: "#fff", fontSize: fontSize.sm, marginTop: spacing.xs }}>
+                <span
+                  style={{
+                    color: "#fff",
+                    fontSize: fontSize.sm,
+                    marginTop: spacing.xs,
+                  }}
+                >
                   Gifts
                 </span>
               </div>
             </div>
           </div>
         </>
-      )}
+
 
       {/* Floating Hearts */}
       {hearts.map((heart) => (
-        <div
-          key={heart.id}
-          style={{...(styles.floatingHeart || {})}}
-        >
+        <div key={heart.id} style={{ ...(styles.floatingHeart || {}) }}>
           <AiOutlineCheck />
         </div>
       ))}
@@ -1245,7 +1258,9 @@ export default function CommunityLive() {
         visible={showShareModal}
         onClose={() => setShowShareModal(false)}
         title="Join our Live Stream!"
+        description="Watch live community broadcast on Verrsa. Join the conversation and connect with others in real-time!"
         url={`https://www.verrsa.org/community/${communityId}/live`}
+        imageUrl={communityId?.cover_image_url || communityId?.avatar_url}
         postId={communityId}
         postType="community"
       />
@@ -1263,7 +1278,7 @@ export default function CommunityLive() {
               </button>
             </div>
 
-            <div style={{...(styles.viewersList), overflowY: "auto"}}>
+            <div style={{ ...styles.viewersList, overflowY: "auto" }}>
               {viewers.length === 0 ? (
                 <div style={styles.emptyViewers}>
                   <AiOutlineCheck />
@@ -1299,7 +1314,7 @@ export default function CommunityLive() {
             </div>
           </div>
         </div>
-    )}
+      )}
       {/* Gifts Modal */}
       {showGiftsModal && (
         <div style={styles.modalOverlay}>
@@ -1331,7 +1346,7 @@ export default function CommunityLive() {
                 >
                   <span style={styles.topUpLinkText}>Top Up Balance</span>
                 </button>
-                    )}
+              )}
             </div>
 
             {userBalance < 1 && (
@@ -1341,8 +1356,8 @@ export default function CommunityLive() {
                   Insufficient balance. Please add money to send gifts.
                 </span>
               </div>
-          )}
-            <div style={{...(styles.giftsGrid), overflowY: "auto"}}>
+            )}
+            <div style={{ ...styles.giftsGrid, overflowY: "auto" }}>
               {/* Gift Items */}
               <div style={styles.giftsRow}>
                 <button
@@ -1515,7 +1530,7 @@ export default function CommunityLive() {
             </div>
           </div>
         </div>
-                    )}
+      )}
     </div>
   );
 }
