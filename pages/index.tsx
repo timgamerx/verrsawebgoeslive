@@ -1051,7 +1051,7 @@ export default function LandingPage() {
               padding: "8px",
             }}
           >
-            © {new Date().getFullYear()} Verrsa. All rights reserved.
+            © {new Date().getFullYear()} Verrsa Technology Ltd. All rights reserved.
           </p>
         </div>
       </div>
